@@ -28,7 +28,7 @@ jobs:
         run: |
           mkdir -p out
           for id in ${{ inputs.ids }}; do
-            npx remotion render bundle "$id" "out/$id.mp4" --crf 19 --x264-preset fast --log=error
+            npx remotion render bundle "$id" "out/$id.mp4" --image-format=png --crf 16 --x264-preset slow --log=error
           done
       - name: encrypt result
         env: {BUNDLE_KEY: '${{ secrets.BUNDLE_KEY }}'}
